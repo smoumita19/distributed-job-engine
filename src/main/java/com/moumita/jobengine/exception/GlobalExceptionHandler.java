@@ -13,7 +13,17 @@ public class GlobalExceptionHandler {
             JobNotFoundException exception
     ) {
         return ResponseEntity
-                .status(HttpStatus.NOT_FOUND)
+                .status(HttpStatus.CONFLICT)
                 .body(exception.getMessage());
     }
+
+    @ExceptionHandler(JobCannotBeCancelledException.class)
+    public ResponseEntity<String> handleJobCannotBeCancelled(
+            JobCannotBeCancelledException exception
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(exception.getMessage());
+    }
+
 }

@@ -6,6 +6,8 @@ import com.moumita.jobengine.entity.Job;
 import com.moumita.jobengine.entity.JobStatus;
 import com.moumita.jobengine.exception.JobNotFoundException;
 import com.moumita.jobengine.repository.JobRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -98,6 +100,16 @@ public class JobService {
         Job savedJob = jobRepository.save(job);
 
         return toResponse(savedJob);
+
+    }
+
+
+    // Get jobs paginated
+    public Page<JobResponse> getJobs(Pageable pageable) {
+
+        return jobRepository
+                .findAll(pageable)
+                .map(this::toResponse);
 
     }
 

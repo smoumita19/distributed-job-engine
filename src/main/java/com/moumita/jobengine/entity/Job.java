@@ -1,5 +1,6 @@
 package com.moumita.jobengine.entity;
 
+import com.moumita.jobengine.exception.JobCannotBeCancelledException;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -185,12 +186,11 @@ public class Job {
         if (this.status == JobStatus.SUCCESS
         || this.status == JobStatus.FAILED
         || this.status == JobStatus.CANCELLED) {
-            throw new IllegalStateException(
+            throw new JobCannotBeCancelledException(
                     "Job cannot be cancelled from status: " + this.status
             );
         }
 
         this.status = JobStatus.CANCELLED;
-        this.updatedAt = Instant.now();
     }
 }
