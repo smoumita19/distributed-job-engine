@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.moumita.jobengine.scheduler.JobClaimService;
 
 import java.util.UUID;
 
@@ -20,9 +21,12 @@ import java.util.UUID;
 public class JobController {
 
     private final JobService jobService;
+    private final JobClaimService jobClaimService;
 
-    public JobController(JobService jobService) {
+    public JobController(JobService jobService,
+                         JobClaimService jobClaimService) {
         this.jobService = jobService;
+        this.jobClaimService = jobClaimService;
     }
 
     // 1. Create Job
@@ -67,4 +71,7 @@ public class JobController {
 
         return ResponseEntity.ok(response);
     }
+
+
+
 }

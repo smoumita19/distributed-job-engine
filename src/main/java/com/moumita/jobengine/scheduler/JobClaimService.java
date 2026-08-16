@@ -2,9 +2,7 @@ package com.moumita.jobengine.scheduler;
 
 import com.moumita.jobengine.repository.JobRepository;
 import org.springframework.stereotype.Service;
-import com.moumita.jobengine.repository.JobRepository;
 import com.moumita.jobengine.entity.Job;
-import com.moumita.jobengine.entity.JobStatus;
 import org.springframework.transaction.annotation.Transactional;
 
 
@@ -13,13 +11,13 @@ import java.time.Instant;
 import java.util.List;
 
 @Service
-public class JavaClaimService {
+public class JobClaimService {
 
     private static final Duration CLAIM_LEASE = Duration.ofSeconds(30);
 
     private final JobRepository jobRepository;
 
-    public JavaClaimService(JobRepository jobRepository) {
+    public JobClaimService(JobRepository jobRepository) {
         this.jobRepository = jobRepository;
     }
 

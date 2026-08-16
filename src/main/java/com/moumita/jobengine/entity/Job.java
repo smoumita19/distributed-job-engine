@@ -193,4 +193,22 @@ public class Job {
 
         this.status = JobStatus.CANCELLED;
     }
+
+    public void claim(
+            String schedulerId,
+            Instant claimedAt,
+            Instant claimExpiresAt
+    ) {
+        if (this.status != JobStatus.SCHEDULED) {
+            throw new IllegalStateException(
+                    "Only SCHEDULED jobs can be claimed. Current status: "
+                    + this.status
+            );
+        }
+
+        this.status = JobStatus.QUEUED;
+        this.claimedBy = schedulerId;
+        this.claimedAt = claimedAt;
+        this.claimExpiresAt = claimExpiresAt;
+    }
 }
