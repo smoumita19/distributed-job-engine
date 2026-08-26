@@ -3,6 +3,7 @@ package com.moumita.jobengine.worker;
 import com.moumita.jobengine.entity.Job;
 import com.moumita.jobengine.entity.JobStatus;
 import com.moumita.jobengine.repository.JobRepository;
+import com.moumita.jobengine.worker.JobStateService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -18,33 +19,36 @@ public class JobExecutionService {
 
     private final JobRepository jobRepository;
 
-    public JobExecutionService(JobRepository jobRepository) {
+    private final JobStateService jobStateService;
+
+    public JobExecutionService(
+            JobRepository jobRepository,
+            JobStateService jobStateService                   ) {
         this.jobRepository = jobRepository;
+        this.jobStateService = jobStateService;
     }
 
-    @Transactional
     public void execute(UUID jobId) {
-        Job job = jobRepository.findById(jobId)
-                .orElseThrow(() ->
-                        new IllegalStateException(
-                                "Claimed job not found: " + jobId
-                        ));
 
-        if (job.getStatus() != JobStatus.QUEUED) {
-            log.warn(
-                    "Skipping job {} because status is {}",
-                    jobId,
-                    job.getStatus()
+        jobStateService.markRunning(jobId);
+
+        log.info("Executing job {}", jobId);
+
+        //Temp TEST_JOB execution
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException(
+                    "Job execution interrrupted",
+                    e
             );
-            return;
         }
 
-        log.info(
-                "Executing job {} of type {}",
-                job.getId(),
-                job.getJobType());
+        jobStateService.markSuccess(jobId);
 
-        // Actual execution comes next;
+        log.info("Job {} completed successfully", jobId);
+
     }
 
 }

@@ -211,4 +211,32 @@ public class Job {
         this.claimedAt = claimedAt;
         this.claimExpiresAt = claimExpiresAt;
     }
+
+    public void markRunning() {
+
+        if (this.status != JobStatus.QUEUED) {
+            throw new IllegalStateException(
+                    "Job cannot start from status: " + this.status
+            );
+        }
+
+        this.status = JobStatus.RUNNING;
+        this.startedAt = Instant.now();
+    }
+
+    public void markSuccess() {
+
+        if (this.status != JobStatus.RUNNING) {
+            throw new IllegalStateException(
+                    "Job cannot succed from status: " + this.status
+            );
+        }
+
+        this.status = JobStatus.SUCCESS;
+        this.completedAt = Instant.now();
+
+        this.claimedBy = null;
+        this.claimedAt = null;
+        this.claimExpiresAt = null;
+    }
 }

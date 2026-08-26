@@ -9,8 +9,8 @@ import java.util.concurrent.Executors;
 @Configuration
 public class JobExecutorConfig {
 
-    @Bean(destroyMethod = "shutdown")
-    public ExecutorService jobExecutor() {
+    @Bean(name = "jobWorkerExecutor")
+    public ExecutorService jobWorkerExecutor() {
         return Executors.newFixedThreadPool(4);
     }
 }

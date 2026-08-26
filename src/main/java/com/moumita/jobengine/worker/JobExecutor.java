@@ -1,6 +1,5 @@
 package com.moumita.jobengine.worker;
 
-import com.moumita.jobengine.worker.JobExecutionService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -15,7 +14,7 @@ public class JobExecutor {
     private final JobExecutionService jobExecutionService;
 
     public JobExecutor(
-            @Qualifier("jobExecutor") ExecutorService executorService,
+            @Qualifier("jobWorkerExecutor") ExecutorService executorService,
             JobExecutionService jobExecutorService
     ) {
         this.executorService = executorService;
